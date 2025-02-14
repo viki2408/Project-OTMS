@@ -12,6 +12,6 @@ public class OtmsBackendApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(OtmsBackendApplication.class, args);
-		logger.info("Application Started Successfully!!");
+		logger.info("Application Started Successfullyy!!!");
 	}
 }
