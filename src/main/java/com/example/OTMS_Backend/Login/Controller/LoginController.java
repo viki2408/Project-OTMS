@@ -19,17 +19,6 @@ public class LoginController {
     @Autowired
     private LoginService service;
 
-//    @PostMapping("/login")
-//    public ResponseEntity<String> login(@RequestBody LoginEntity loginRequest) {
-//        Optional<LoginEntity> user = service.findByUsername(loginRequest.getUsername());
-//
-//        if (user.isPresent() && user.get().getCurrent_password().equals(loginRequest.getCurrent_password())) {
-//            return ResponseEntity.ok("Login Successful");
-//        } else {
-//            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("login failed");
-//        }
-//    }
-
     @PostMapping("/login")
     public ResponseEntity<String> login(@RequestBody LoginEntity loginRequest) {
         Optional<LoginEntity> user = service.findByUsername(loginRequest.getUsername());
@@ -44,8 +33,20 @@ public class LoginController {
             obj_fail.put("status","login failed");
             return new ResponseEntity<>(obj_fail.toString(),HttpStatus.OK);
         }
-
     }
+
+
+    //    @PostMapping("/login")
+//    public ResponseEntity<String> login(@RequestBody LoginEntity loginRequest) {
+//        Optional<LoginEntity> user = service.findByUsername(loginRequest.getUsername());
+//
+//        if (user.isPresent() && user.get().getCurrent_password().equals(loginRequest.getCurrent_password())) {
+//            return ResponseEntity.ok("Login Successful");
+//        } else {
+//            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("login failed");
+//        }
+//    }
+
     @PostMapping("/access")
     public ResponseEntity<String> access(@RequestBody Map<String, String> requestBody) {
         String username = requestBody.get("username"); // Extract username from request body

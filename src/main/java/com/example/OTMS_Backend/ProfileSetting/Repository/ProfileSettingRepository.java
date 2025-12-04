@@ -17,4 +17,6 @@ public interface ProfileSettingRepository extends JpaRepository<ProfileSettingEn
 
     //get profile
     Optional<ProfileSettingEntity> findByUsername(String username);
+
+
 }

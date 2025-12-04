@@ -1,7 +1,6 @@
 package com.example.OTMS_Backend.Dashboard.Repository;
 
 //import com.example.OTMS_Backend.Dashboard.Entity.DashboardEntity;
-import com.example.OTMS_Backend.Dashboard.Entity.BranchCount;
 import com.example.OTMS_Backend.Dashboard.Entity.DashboardEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;

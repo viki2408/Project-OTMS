@@ -72,12 +72,17 @@ public class DashboardController {
                 .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=transactions.pdf")
                 .header(HttpHeaders.CONTENT_TYPE, "application/pdf")
                 .body(pdfBytes);
-
     }
 
     //Transaction alert count
     @GetMapping("transactionAlert")
     public ResponseEntity<?> TranscationAlert(){
         return service.countAlert();
+    }
+
+    //email
+    @GetMapping("/email")
+    public ResponseEntity<?> demo7(@RequestParam String email1, @RequestParam String email2) {
+        return service.mail(email1, email2);
     }
 }

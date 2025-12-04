@@ -4,7 +4,6 @@ import com.example.OTMS_Backend.ProfileSetting.Entity.ProfileSettingEntity;
 import com.example.OTMS_Backend.ProfileSetting.Repository.ProfileSettingRepository;
 import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
-import org.json.simple.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -15,9 +14,6 @@ import jakarta.persistence.EntityManager;
 import javax.sql.rowset.serial.SerialBlob;
 import java.io.IOException;
 import java.sql.Blob;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Optional;
 
 
@@ -32,6 +28,7 @@ public class ProfileSettingService {
     @PersistenceContext
     private EntityManager entityManager;
 
+    @Transactional
     //get all data
     public ResponseEntity<?> getData(String name)
     {
@@ -100,7 +97,7 @@ public class ProfileSettingService {
     }
 
     public String updateProfileImage(String username, MultipartFile file) {
-        Optional<ProfileSettingEntity> profileOpt = repository.findByUsername(username);  // Use findByUsername()
+        Optional<ProfileSettingEntity> profileOpt = repository.findByUsername(username);
 
         if (profileOpt.isPresent()) {
             ProfileSettingEntity profile = profileOpt.get();

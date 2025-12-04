@@ -29,8 +29,8 @@ public class DashboardEntity {
     private String Description;
     private Integer Number_Of_Transactions;
     private String Account_Category;
-    private String employee_id;
-    private String Employee_Role;
+//    private String employee_id;
+//    private String Employee_Role;
     private String Transaction_Branch;
     private String branch_code;
 }

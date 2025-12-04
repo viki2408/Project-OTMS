@@ -13,7 +13,6 @@ import org.springframework.web.multipart.MultipartFile;
 import java.util.List;
 import java.util.Optional;
 
-
 @RestController
 @CrossOrigin(origins = "http://localhost:4200")
 @RequestMapping("/ProfileSettingController")
@@ -53,7 +52,6 @@ public class ProfileSettingController {
     @GetMapping("/getImage/{username}")
     public ResponseEntity<byte[]> getProfileImage(@PathVariable String username) {
         Optional<ProfileSettingEntity> profile = service.getProfileById(username);
-
         if (profile.isPresent() && profile.get().getProfileImage() != null) {
             try {
                 byte[] imageData = profile.get().getProfileImage().getBytes(1, (int) profile.get().getProfileImage().length());

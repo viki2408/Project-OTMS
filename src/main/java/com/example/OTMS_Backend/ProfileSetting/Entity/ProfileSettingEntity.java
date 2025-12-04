@@ -29,7 +29,7 @@ public class ProfileSettingEntity {
 //    @Column(name = "role_id", nullable = false)
     private Integer roleId;
 
-//    @Column(name = "mail_id", nullable = false, unique = true, length = 100)
+    @Column(name = "email", unique = true, length = 255)
     private String mailId;
 
 //    @Column(name = "date_of_joining", nullable = false)
